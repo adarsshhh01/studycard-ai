@@ -1,0 +1,233 @@
+/* STUDY MODE OVERLAY */
+.study-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #07090f;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* TOP BAR */
+.study-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+}
+
+.study-title {
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.study-counter {
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+}
+
+.study-exit {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.study-exit:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+/* PROGRESS BAR */
+.study-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: #00e5a0;
+  transition: width 0.4s ease;
+}
+
+/* CARD AREA */
+.study-card-area {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* STUDY FLIP CARD */
+.study-flip-card {
+  perspective: 1000px;
+  width: 100%;
+  height: 320px;
+  cursor: pointer;
+}
+
+.study-flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.study-flip-card.flipped .study-flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.study-card-front,
+.study-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.study-card-front {
+  background: #111827;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.study-card-back {
+  background: #0d2818;
+  border: 1px solid rgba(0,229,160,0.25);
+  transform: rotateY(180deg);
+}
+
+.study-card-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.study-card-front .study-card-label { color: rgba(255,255,255,0.25); }
+.study-card-back .study-card-label  { color: #00e5a0; }
+
+.study-card-text {
+  font-size: 20px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.study-card-back .study-card-text { color: #d1fae5; }
+
+.study-card-hint {
+  margin-top: 24px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.2);
+  text-align: center;
+}
+
+/* NAVIGATION */
+.study-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.study-nav-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.study-nav-btn:hover:not(:disabled) {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.study-nav-btn:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.study-nav-info {
+  font-size: 15px;
+  color: rgba(255,255,255,0.4);
+  min-width: 80px;
+  text-align: center;
+}
+
+/* KEYBOARD HINT */
+.study-keyboard-hint {
+  position: absolute;
+  bottom: 24px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.15);
+}
+
+/* DONE SCREEN */
+.study-done {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.study-done-emoji {
+  font-size: 64px;
+}
+
+.study-done h2 {
+  font-size: 28px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.study-done p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.4);
+}
+
+.study-done-btn {
+  margin-top: 8px;
+  background: #00e5a0;
+  color: #000;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.study-done-btn:hover { opacity: 0.85; }

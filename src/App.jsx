@@ -1,13 +1,30 @@
+import { openRazorpay } from "./lib/payment"
+import { markAsSubscribed } from "./lib/supabase"
+import { generatePDF } from "./lib/generatePDF"
 import { useState } from "react"
 import "./app.css"
+import { useFlashcards } from "./hooks/useFlashcards"
+import FlipCard from "./components/FlipCard"
+import StudyMode from "./components/StudyMode"
 
 export default function App() {
   const [text, setText] = useState("")
   const [subject, setSubject] = useState("General")
   const [cardCount, setCardCount] = useState(10)
+  const [studyMode, setStudyMode] = useState(false)
+  const { cards, loading, error, limitReached, subscribed, setSubscribed, generate } = useFlashcards()
+
+  function handleGenerate() {
+    generate(text, subject, cardCount)
+  }
 
   return (
     <div className="root">
+
+      {/* Study Mode Overlay */}
+      {studyMode && (
+        <StudyMode cards={cards} onExit={() => setStudyMode(false)} />
+      )}
 
       {/* Navbar */}
       <nav className="nav">
@@ -96,13 +113,129 @@ export default function App() {
 
             <button
               className="btn-generate"
-              disabled={text.trim().length < 20}
+              disabled={text.trim().length < 20 || loading}
+              onClick={handleGenerate}
             >
-              {text.trim().length < 20 ? "Paste some text to start" : "✦ Generate Flashcards"}
+              {loading
+                ? "⏳ Generating your deck..."
+                : text.trim().length < 20
+                ? "Paste some text to start"
+                : "✦ Generate Flashcards"}
             </button>
+
+            {/* Error Message */}
+           {error && (
+  <p style={{ color: "#ff6b6b", marginTop: "12px", fontSize: "14px" }}>
+    ⚠ {error}
+  </p>
+)}
+
+{limitReached && (
+  <div style={{
+    marginTop: "16px",
+    background: "rgba(255,107,107,0.1)",
+    border: "1px solid rgba(255,107,107,0.3)",
+    borderRadius: "10px",
+    padding: "16px"
+  }}>
+    <p style={{ color: "#ff6b6b", fontWeight: "700", marginBottom: "6px" }}>
+      🔒 You've used your 3 free decks!
+    </p>
+    <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "13px" }}>
+      Upgrade to StudyCards AI Pro for unlimited decks — ₹79/month
+    </p>
+    <button
+  onClick={() => openRazorpay({
+    onSuccess: async () => {
+      await markAsSubscribed()
+      setSubscribed(true)
+    }
+  })}
+  style={{
+    marginTop: "12px",
+    background: "#00e5a0",
+    color: "#000",
+    border: "none",
+    padding: "10px 20px",
+    borderRadius: "8px",
+    fontWeight: "700",
+    cursor: "pointer",
+    fontSize: "13px"
+  }}
+>
+  ✦ Upgrade to Pro — ₹79/mo
+</button>
+  </div>
+)}
           </div>
         </div>
       </section>
+
+      {/* Cards Result Section */}
+      {cards.length > 0 && (
+        <section className="results-section">
+
+          {/* Study Mode Button */}
+          <div style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "32px",
+            padding: "0"
+          }}>
+            <h2 style={{
+              color: "#fff",
+              fontSize: "24px",
+              fontWeight: "700"
+            }}>
+              {cards.length} cards generated ✦
+            </h2>
+<div style={{ display: "flex", gap: "12px" }}>
+  <button
+    onClick={() => setStudyMode(true)}
+    style={{
+      background: "#00e5a0",
+      color: "#000",
+      border: "none",
+      padding: "12px 24px",
+      borderRadius: "10px",
+      fontSize: "14px",
+      fontWeight: "700",
+      cursor: "pointer"
+    }}
+  >
+    ▶ Study Mode
+  </button>
+  <button
+    onClick={() => generatePDF(cards, "My Flashcard Deck")}
+    style={{
+      background: "transparent",
+      color: "#00e5a0",
+      border: "1px solid #00e5a0",
+      padding: "12px 24px",
+      borderRadius: "10px",
+      fontSize: "14px",
+      fontWeight: "700",
+      cursor: "pointer"
+    }}
+  >
+    ↓ Download PDF
+  </button>
+</div>
+          </div>
+
+          <div className="cards-grid">
+            {cards.map((card, i) => (
+              <FlipCard
+                key={i}
+                index={i}
+                front={card.front}
+                back={card.back}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* How it works */}
       <section className="how-section">
